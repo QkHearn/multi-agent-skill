@@ -1,0 +1,168 @@
+{
+  "file": "floatView-guide.md",
+  "adaptation": {
+    "level": "full",
+    "reason": "文档内容完整，覆盖所有接口功能，格式合规"
+  },
+  "confidence": 88,
+  "summary": "文档基于API文档和代码分析生成，大部分内容有明确来源，交互方式部分基于闪控球文档推断",
+  "sections": [
+    {
+      "name": "场景介绍",
+      "confidence": 95,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "直接引用API文档描述"
+        }
+      ]
+    },
+    {
+      "name": "约束与限制",
+      "confidence": 95,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "权限、设备限制直接来自API"
+        }
+      ]
+    },
+    {
+      "name": "接口说明",
+      "confidence": 98,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 98,
+          "note": "接口签名和描述完整"
+        }
+      ]
+    },
+    {
+      "name": "交互方式",
+      "confidence": 75,
+      "sources": [
+        {
+          "type": "code",
+          "file": "float_view_controller.h",
+          "confidence": 80,
+          "note": "停止原因来自代码"
+        },
+        {
+          "type": "infer",
+          "file": "reference.md",
+          "confidence": 60,
+          "note": "拖拽避让、垃圾桶位置参考闪控球推断"
+        }
+      ],
+      "marked_items": [
+        {
+          "content": "拖拽自动避让状态栏、导航条等系统组件",
+          "reason": "参考闪控球文档推断，无应用浮窗直接描述",
+          "options": ["查阅SceneBoard代码", "实测验证", "删除此描述"]
+        },
+        {
+          "content": "垃圾桶区域（底部中部区域）",
+          "reason": "位置描述参考闪控球，应用浮窗可能有差异",
+          "options": ["实测验证", "模糊描述", "参考代码确认"]
+        }
+      ]
+    },
+    {
+      "name": "应用浮窗规格",
+      "confidence": 95,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "FloatViewLimits、FloatViewProperties结构完整"
+        }
+      ]
+    },
+    {
+      "name": "模板类型",
+      "confidence": 90,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "ROUNDED_RECTANGLE枚举"
+        },
+        {
+          "type": "code",
+          "file": "float_view_interface.h",
+          "confidence": 85,
+          "note": "代码中有模板类型定义"
+        }
+      ]
+    },
+    {
+      "name": "与闪控球联合使用",
+      "confidence": 95,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "bind/unbind接口说明完整"
+        }
+      ]
+    },
+    {
+      "name": "开发步骤",
+      "confidence": 85,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 90,
+          "note": "接口调用顺序"
+        },
+        {
+          "type": "ref",
+          "file": "reference.md",
+          "confidence": 80,
+          "note": "参考闪控球开发步骤格式"
+        }
+      ]
+    },
+    {
+      "name": "状态说明",
+      "confidence": 95,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "FloatViewState枚举完整"
+        },
+        {
+          "type": "code",
+          "file": "float_view_interface.h",
+          "confidence": 90,
+          "note": "停止原因从代码提取"
+        }
+      ]
+    },
+    {
+      "name": "错误码处理",
+      "confidence": 95,
+      "sources": [
+        {
+          "type": "api",
+          "file": "interface.diff",
+          "confidence": 95,
+          "note": "错误码1300030-1300034完整"
+        }
+      ]
+    }
+  ],
+  "overall_comment": "文档整体质量高，API和代码来源内容置信度95+，交互方式部分推断内容已标记[?]并提供验证选项"
+}

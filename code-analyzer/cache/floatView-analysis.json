@@ -1,0 +1,85 @@
+{
+  "file": "window_window_manager/floatView",
+  "overview": "应用浮窗(FloatView)是OpenHarmony窗口管理子系统提供的一种特殊窗口类型，允许应用在前台时创建小型悬浮窗口显示内容。支持独立运行和与闪控球(FloatingBall)绑定两种模式，提供状态管理、尺寸调整、窗口恢复等功能。",
+  "imports": [
+    "@kit.ArkUI",
+    "@kit.BasicServicesKit",
+    "@kit.AbilityKit"
+  ],
+  "exports": [
+    "floatView",
+    "FloatViewController",
+    "FloatViewConfiguration",
+    "FloatViewTemplateType",
+    "FloatViewLimits",
+    "FloatViewProperties",
+    "FloatViewState",
+    "FloatViewStateChangeInfo",
+    "FloatViewRectChangeInfo"
+  ],
+  "classes": [
+    {
+      "name": "FloatViewController",
+      "methods": [
+        "start()",
+        "stop()",
+        "setUIContext(path)",
+        "setWindowSize(size)",
+        "restoreMainWindow(wantParameters)",
+        "setFloatViewVisibilityInApp(isVisible)",
+        "getWindowProperties()",
+        "onStateChange(callback)",
+        "offStateChange(callback)",
+        "onRectChange(callback)",
+        "offRectChange(callback)",
+        "onLimitsChange(callback)",
+        "offLimitsChange(callback)"
+      ],
+      "description": "应用浮窗控制器，负责启动、停止、管理应用浮窗窗口"
+    },
+    {
+      "name": "FloatViewManager",
+      "methods": [
+        "HasActiveController()",
+        "SetActiveController()",
+        "DoActionEvent(actionName)",
+        "SyncFvWindowInfo()",
+        "SyncFvLimits()"
+      ],
+      "description": "浮窗管理器，管理活跃控制器和动作事件"
+    },
+    {
+      "name": "FloatWindowManager",
+      "methods": [
+        "Bind(floatViewController, floatingBallController)",
+        "UnBind(floatViewController, floatingBallController)",
+        "StartBindFloatView()",
+        "StopBindFloatView()",
+        "CreateFvWindow()",
+        "DestroyFloatWindow()"
+      ],
+      "description": "浮窗窗口管理器，管理绑定关系和窗口创建销毁"
+    }
+  ],
+  "interactions": [
+    "独立启动模式",
+    "绑定启动模式",
+    "状态监听",
+    "矩形变化监听",
+    "尺寸限制监听",
+    "恢复主窗口",
+    "前台可见性控制",
+    "窗口冲突检测"
+  ],
+  "specs": {
+    "templates": ["ROUNDED_RECTANGLE"],
+    "states": ["STARTED", "HIDDEN", "STOPPED", "IN_SIDEBAR", "IN_FLOATING_BALL", "ERROR"],
+    "stopReasons": ["APP_STOP", "APP_KILL_STOP", "STOP_IN_SIDEBAR", "TITLE_BAR_CLICK_STOP", "DUMPSTER_STOP", "REPLACE_STOP", "FLOATING_BALL_STOP"],
+    "size_limits": {
+      "minSize": "最小尺寸",
+      "maxSize": "最大尺寸",
+      "ratioLimits": "宽高比限制"
+    },
+    "permission": "ohos.permission.FLOAT_VIEW"
+  }
+}

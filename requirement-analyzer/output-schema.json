@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["overview", "scope", "scenarios"],
+  "properties": {
+    "overview": {
+      "type": "string",
+      "description": "功能概述"
+    },
+    "scope": {
+      "type": "object",
+      "required": ["in_scope", "out_scope"],
+      "properties": {
+        "in_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "out_scope": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "interactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["system", "type"],
+        "properties": {
+          "system": { "type": "string" },
+          "type": { "type": "string", "enum": ["call", "called", "data"] },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "properties": {
+        "performance": { "type": "string" },
+        "security": { "type": "string" },
+        "compatibility": { "type": "string" }
+      }
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "user", "goal"],
+        "properties": {
+          "name": { "type": "string" },
+          "user": { "type": "string" },
+          "goal": { "type": "string" },
+          "steps": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "clarifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["question", "impact"],
+        "properties": {
+          "question": { "type": "string" },
+          "impact": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "risks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "description"],
+        "properties": {
+          "type": { "type": "string", "enum": ["technical", "business", "security"] },
+          "description": { "type": "string" },
+          "mitigation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

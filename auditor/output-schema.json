@@ -1,0 +1,142 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["task", "overall_confidence", "agent_scores"],
+  "properties": {
+    "task": { "type": "string" },
+    "mode": { "type": "string", "enum": ["dev", "doc"] },
+    "overall_confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "adaptation": { "type": "string", "enum": ["full", "partial", "none"] },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "confidence"],
+        "properties": {
+          "name": { "type": "string" },
+          "confidence": { "type": "integer" },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string", "enum": ["api", "code", "ref", "infer"] },
+                "confidence": { "type": "integer" }
+              }
+            }
+          },
+          "marked_items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": { "type": "string" },
+                "reason": { "type": "string" },
+                "options": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "agent_scores": {
+      "type": "object",
+      "required": ["requirement-analyzer", "auditor"],
+      "properties": {
+        "requirement-analyzer": {
+          "type": "object",
+          "required": ["score"],
+          "properties": {
+            "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "issues": { "type": "array", "items": { "type": "string" } },
+            "suggestions": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "interface-designer": {
+          "type": "object",
+          "required": ["score"],
+          "properties": {
+            "score": { "type": "integer" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "test-engineer": {
+          "type": "object",
+          "required": ["score"],
+          "properties": {
+            "score": { "type": "integer" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "coder": {
+          "type": "object",
+          "required": ["score"],
+          "properties": {
+            "score": { "type": "integer" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "code-analyzer": {
+          "type": "object",
+          "properties": {
+            "score": { "type": "integer" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "api-parser": {
+          "type": "object",
+          "properties": {
+            "score": { "type": "integer" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "doc-writer": {
+          "type": "object",
+          "properties": {
+            "score": { "type": "integer" },
+            "issues": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "auditor": {
+          "type": "object",
+          "required": ["score"],
+          "properties": {
+            "score": { "type": "integer" },
+            "self_issues": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "agent_updates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent", "action"],
+        "properties": {
+          "agent": { "type": "string" },
+          "action": { "type": "string", "enum": ["add", "modify", "remove"] },
+          "file": { "type": "string" },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "type": { "type": "string" },
+                "content": { "type": "string" },
+                "reason": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "object",
+      "properties": {
+        "return_to": { "type": "string" },
+        "fix_items": { "type": "array", "items": { "type": "string" } },
+        "user_confirm": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "title_style": {
+      "type": "object",
+      "properties": {
+        "h1": { "type": "string" },
+        "h2": { "type": "string" },
+        "h3": { "type": "string" }
+      }
+    },
+    "code_block": {
+      "type": "object",
+      "properties": {
+        "language": { "type": "string" },
+        "style": { "type": "string" }
+      }
+    },
+    "image": {
+      "type": "object",
+      "properties": {
+        "format": { "type": "string" },
+        "placeholder": { "type": "string" }
+      }
+    },
+    "list": { "type": "string" },
+    "table": { "type": "string" },
+    "callout": { "type": "string" },
+    "examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "element": { "type": "string" },
+          "template": { "type": "string" }
+        }
+      }
+    }
+  }
+}

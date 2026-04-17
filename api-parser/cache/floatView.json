@@ -1,0 +1,571 @@
+{
+  "module": "floatView",
+  "import": "import { floatView } from '@kit.ArkUI';",
+  "syscap": "SystemCapability.Window.SessionManager",
+  "api_version": 26,
+  "model": "Stage模型",
+  "module_interfaces": [
+    {
+      "name": "isFloatViewEnabled",
+      "signature": "isFloatViewEnabled(): boolean",
+      "params": [],
+      "returns": {
+        "type": "boolean",
+        "description": "当前设备是否支持应用浮窗功能。true表示支持，false则表示不支持。"
+      },
+      "errors": []
+    },
+    {
+      "name": "create",
+      "signature": "create(config: FloatViewConfiguration): Promise<FloatViewController>",
+      "params": [
+        {
+          "name": "config",
+          "type": "FloatViewConfiguration",
+          "required": true,
+          "description": "创建应用浮窗控制器的参数。该参数不能为空，并且构造该参数的context不能为空。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<FloatViewController>",
+        "description": "Promise对象。返回当前创建的应用浮窗控制器。"
+      },
+      "errors": ["801", "1300002", "1300016"]
+    },
+    {
+      "name": "bind",
+      "signature": "bind(floatViewController: FloatViewController, floatingBallController: FloatingBallController, floatingBallParams: FloatingBallParams): Promise<void>",
+      "permission": "ohos.permission.USE_FLOAT_BALL 和 ohos.permission.FLOAT_VIEW",
+      "params": [
+        {
+          "name": "floatViewController",
+          "type": "FloatViewController",
+          "required": true,
+          "description": "应用浮窗控制器。"
+        },
+        {
+          "name": "floatingBallController",
+          "type": "FloatingBallController",
+          "required": true,
+          "description": "闪控球控制器。"
+        },
+        {
+          "name": "floatingBallParams",
+          "type": "FloatingBallParams",
+          "required": true,
+          "description": "闪控球参数。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["201", "801", "1300019", "1300025", "1300031"]
+    },
+    {
+      "name": "unbind",
+      "signature": "unbind(floatViewController: FloatViewController, floatingBallController: FloatingBallController): Promise<void>",
+      "params": [
+        {
+          "name": "floatViewController",
+          "type": "FloatViewController",
+          "required": true,
+          "description": "应用浮窗控制器。"
+        },
+        {
+          "name": "floatingBallController",
+          "type": "FloatingBallController",
+          "required": true,
+          "description": "闪控球控制器。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["801", "1300025", "1300031"]
+    },
+    {
+      "name": "getFloatViewLimits",
+      "signature": "getFloatViewLimits(): FloatViewLimits",
+      "params": [],
+      "returns": {
+        "type": "FloatViewLimits",
+        "description": "返回应用浮窗窗口的限制，包括最大、最小尺寸和宽高比限制。"
+      },
+      "errors": ["801", "1300002", "1300003"]
+    }
+  ],
+  "controller_interfaces": [
+    {
+      "name": "setUIContext",
+      "signature": "setUIContext(path: string, storage?: LocalStorage): Promise<void>",
+      "params": [
+        {
+          "name": "path",
+          "type": "string",
+          "required": true,
+          "description": "要加载内容的页面路径。"
+        },
+        {
+          "name": "storage",
+          "type": "LocalStorage",
+          "required": false,
+          "description": "窗口加载的内容实例内共享的数据对象。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["1300002", "1300016"]
+    },
+    {
+      "name": "setWindowSize",
+      "signature": "setWindowSize(size: Size): Promise<void>",
+      "params": [
+        {
+          "name": "size",
+          "type": "Size",
+          "required": true,
+          "description": "表示窗口的大小。建议大小满足getFloatViewLimits接口返回的限制。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["1300002", "1300003", "1300016"]
+    },
+    {
+      "name": "start",
+      "signature": "start(): Promise<void>",
+      "permission": "ohos.permission.FLOAT_VIEW",
+      "params": [],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["201", "1300002", "1300003", "1300030", "1300031", "1300033", "1300034"]
+    },
+    {
+      "name": "stop",
+      "signature": "stop(): Promise<void>",
+      "params": [],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["1300002", "1300003", "1300030", "1300031"]
+    },
+    {
+      "name": "setFloatViewVisibilityInApp",
+      "signature": "setFloatViewVisibilityInApp(isVisible: boolean): Promise<void>",
+      "params": [
+        {
+          "name": "isVisible",
+          "type": "boolean",
+          "required": true,
+          "description": "应用在前台时应用浮窗是否可见，true表示可见，false表示不可见。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["1300002", "1300003"]
+    },
+    {
+      "name": "restoreMainWindow",
+      "signature": "restoreMainWindow(wantParameters?: Record<string, Object>): Promise<void>",
+      "params": [
+        {
+          "name": "wantParameters",
+          "type": "Record<string, Object>",
+          "required": false,
+          "description": "Want参数。恢复主窗口时传递的自定义want参数。Want参数用于UIAbility的onNewWant。"
+        }
+      ],
+      "returns": {
+        "type": "Promise<void>",
+        "description": "无返回结果的Promise对象。"
+      },
+      "errors": ["1300002", "1300003", "1300031", "1300032"]
+    },
+    {
+      "name": "getWindowProperties",
+      "signature": "getWindowProperties(): FloatViewProperties",
+      "params": [],
+      "returns": {
+        "type": "FloatViewProperties",
+        "description": "返回应用浮窗窗口的属性。"
+      },
+      "errors": ["1300002", "1300031"]
+    },
+    {
+      "name": "onStateChange",
+      "signature": "onStateChange(callback: Callback<FloatViewStateChangeInfo>): void",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Callback<FloatViewStateChangeInfo>",
+          "required": true,
+          "description": "回调函数。返回当前的应用浮窗状态变化信息。"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "无返回值。"
+      },
+      "errors": ["1300002", "1300030"]
+    },
+    {
+      "name": "offStateChange",
+      "signature": "offStateChange(callback?: Callback<FloatViewStateChangeInfo>): void",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Callback<FloatViewStateChangeInfo>",
+          "required": false,
+          "description": "回调函数。返回当前的应用浮窗状态变化信息。若传入参数，则停止该监听。若未传入参数，则停止所有应用浮窗状态变化的监听。"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "无返回值。"
+      },
+      "errors": ["1300002"]
+    },
+    {
+      "name": "onRectChange",
+      "signature": "onRectChange(callback: Callback<FloatViewRectChangeInfo>): void",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Callback<FloatViewRectChangeInfo>",
+          "required": true,
+          "description": "回调函数。返回当前的应用浮窗矩形区域变化信息。"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "无返回值。"
+      },
+      "errors": ["1300002", "1300030"]
+    },
+    {
+      "name": "offRectChange",
+      "signature": "offRectChange(callback?: Callback<FloatViewRectChangeInfo>): void",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Callback<FloatViewRectChangeInfo>",
+          "required": false,
+          "description": "回调函数。返回当前的应用浮窗矩形区域变化信息。若传入参数，则停止该监听。若未传入参数，则停止所有应用浮窗矩形区域变化的监听。"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "无返回值。"
+      },
+      "errors": ["1300002"]
+    },
+    {
+      "name": "onLimitsChange",
+      "signature": "onLimitsChange(callback: Callback<FloatViewLimits>): void",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Callback<FloatViewLimits>",
+          "required": true,
+          "description": "回调函数。返回当前的应用浮窗限制变化信息。"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "无返回值。"
+      },
+      "errors": ["1300002", "1300030"]
+    },
+    {
+      "name": "offLimitsChange",
+      "signature": "offLimitsChange(callback?: Callback<FloatViewLimits>): void",
+      "params": [
+        {
+          "name": "callback",
+          "type": "Callback<FloatViewLimits>",
+          "required": false,
+          "description": "回调函数。返回当前的应用浮窗限制变化信息。若传入参数，则停止该监听。若未传入参数，则停止所有应用浮窗限制变化的监听。"
+        }
+      ],
+      "returns": {
+        "type": "void",
+        "description": "无返回值。"
+      },
+      "errors": ["1300002"]
+    }
+  ],
+  "types": [
+    {
+      "name": "FloatViewConfiguration",
+      "description": "创建应用浮窗控制器时需要提供的参数配置。",
+      "fields": [
+        {
+          "name": "context",
+          "type": "BaseContext",
+          "readonly": false,
+          "optional": false,
+          "description": "表示上下文环境。"
+        },
+        {
+          "name": "templateType",
+          "type": "FloatViewTemplateType",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的模板类型。"
+        }
+      ]
+    },
+    {
+      "name": "FloatViewProperties",
+      "description": "应用浮窗窗口的属性。",
+      "fields": [
+        {
+          "name": "windowId",
+          "type": "number",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗窗口ID。"
+        },
+        {
+          "name": "displayId",
+          "type": "number",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗显示ID。"
+        },
+        {
+          "name": "windowRect",
+          "type": "Rect",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗窗口矩形区域。"
+        },
+        {
+          "name": "windowScale",
+          "type": "number",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗窗口缩放比例。"
+        },
+        {
+          "name": "titleBarRect",
+          "type": "Rect",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗标题栏矩形区域。"
+        },
+        {
+          "name": "inSidebar",
+          "type": "boolean",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗是否在侧边栏中。"
+        }
+      ]
+    },
+    {
+      "name": "RatioLimit",
+      "description": "应用浮窗的比例限制。",
+      "fields": [
+        {
+          "name": "minRatio",
+          "type": "number",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的最小比例。"
+        },
+        {
+          "name": "maxRatio",
+          "type": "number",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的最大比例。"
+        }
+      ]
+    },
+    {
+      "name": "FloatViewLimits",
+      "description": "应用浮窗窗口的限制。",
+      "fields": [
+        {
+          "name": "minSize",
+          "type": "Size",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的最小尺寸。"
+        },
+        {
+          "name": "maxSize",
+          "type": "Size",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的最大尺寸。"
+        },
+        {
+          "name": "ratioLimits",
+          "type": "Array<RatioLimit>",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的比例限制。"
+        }
+      ]
+    },
+    {
+      "name": "FloatViewStateChangeInfo",
+      "description": "应用浮窗状态变化信息。",
+      "fields": [
+        {
+          "name": "state",
+          "type": "FloatViewState",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗的状态。"
+        },
+        {
+          "name": "stopReason",
+          "type": "string",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗停止的原因。该参数仅在状态为FloatViewState.STOPPED时有效，在其他状态下默认为空字符串（\"\")。停止原因和对应含义如下：\"APP_STOP\"：应用主动停止；\"APP_KILL_STOP\"：应用进程被杀死后停止；\"STOP_IN_SIDEBAR\"：在侧边栏被关闭；\"TITLE_BAR_CLICK_STOP\"：标题栏点击关闭按钮；\"DUMPSTER_STOP\"：拖入垃圾桶停止；\"REPLACE_STOP\"：被其他应用浮窗挤占；\"FLOATING_BALL_STOP\"：绑定状态下跟随闪控球停止。"
+        }
+      ]
+    },
+    {
+      "name": "FloatViewRectChangeInfo",
+      "description": "应用浮窗矩形区域变化信息。",
+      "fields": [
+        {
+          "name": "windowRect",
+          "type": "Rect",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗窗口矩形区域。"
+        },
+        {
+          "name": "windowScale",
+          "type": "number",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗窗口缩放比例。"
+        },
+        {
+          "name": "reason",
+          "type": "string",
+          "readonly": false,
+          "optional": false,
+          "description": "应用浮窗矩形区域变化的原因。原因和对应含义如下：\"POSITION_CHANGE\"：位置变化；\"SIZE_CHANGE\"：大小变化；\"RECT_CHANGE\"：位置大小同时变化。"
+        }
+      ]
+    }
+  ],
+  "enums": [
+    {
+      "name": "FloatViewTemplateType",
+      "description": "应用浮窗模板类型的枚举。",
+      "values": [
+        {
+          "name": "ROUNDED_RECTANGLE",
+          "value": 0,
+          "description": "圆角矩形。"
+        }
+      ]
+    },
+    {
+      "name": "FloatViewState",
+      "description": "应用浮窗状态的枚举。",
+      "values": [
+        {
+          "name": "STARTED",
+          "value": 1,
+          "description": "应用浮窗已启动并显示。"
+        },
+        {
+          "name": "HIDDEN",
+          "value": 2,
+          "description": "应用浮窗已隐藏。"
+        },
+        {
+          "name": "STOPPED",
+          "value": 3,
+          "description": "应用浮窗已停止。"
+        },
+        {
+          "name": "IN_SIDEBAR",
+          "value": 4,
+          "description": "应用浮窗在侧边栏中。"
+        },
+        {
+          "name": "IN_FLOATING_BALL",
+          "value": 5,
+          "description": "应用浮窗切换为闪控球。"
+        },
+        {
+          "name": "ERROR",
+          "value": 6,
+          "description": "应用浮窗处于错误状态。"
+        }
+      ]
+    }
+  ],
+  "error_codes": [
+    {
+      "code": "801",
+      "description": "Capability not supported. Possible cause: Call the API on unsupported device."
+    },
+    {
+      "code": "201",
+      "description": "Permission verification failed. Possible cause: The application does not have the permission required to call the API."
+    },
+    {
+      "code": "1300002",
+      "description": "This window state is abnormal. Possible cause: 1. This window context is abnormal. 2. System error, such as a null pointer, insufficient memory or a JS engine exception."
+    },
+    {
+      "code": "1300003",
+      "description": "This window manager service works abnormally. Possible cause: Internal IPC error."
+    },
+    {
+      "code": "1300016",
+      "description": "Parameter error. Possible cause: Invalid template type or invalid path or size value <= 0."
+    },
+    {
+      "code": "1300019",
+      "description": "Wrong parameters for operating the floating ball. Possible cause: Invalid floating ball params."
+    },
+    {
+      "code": "1300025",
+      "description": "The floatingBall state does not support this operation. Possible cause: 1.The floating ball has started but not stopped yet. 2.The floating ball controller has been bound."
+    },
+    {
+      "code": "1300030",
+      "description": "Repeated operations on the float view. Possible cause: The float view is starting/has started or stopping/has stopped, or callback already registered."
+    },
+    {
+      "code": "1300031",
+      "description": "The floatView state does not support this operation. Possible cause: 1.The float view has started but not stopped yet. 2.The float view controller has been bound/not bound. 3.The float view window is not started."
+    },
+    {
+      "code": "1300032",
+      "description": "Failed to restore the main window. Possible cause: 1. User has never clicked the float view window before restore. 2. The float view window is not in the foreground. 3. The main window is in PAUSED lifecycle state. 4. The main window is in background during recent."
+    },
+    {
+      "code": "1300033",
+      "description": "Failed to start float view. Possible causes: 1. Start multiple float views. 2. The application does not have any foreground windows."
+    },
+    {
+      "code": "1300034",
+      "description": "This operation conflicts with other floating windows. Possible cause: App has already started floating ball or pip window."
+    }
+  ]
+}
